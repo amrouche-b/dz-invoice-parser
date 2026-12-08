@@ -40,7 +40,7 @@ st.markdown("ارفع فاتورتك بصيغة PDF (فرنسية أو عربي�
 
 with st.expander("💡 ليس لديك فاتورة للتجربة؟ حمل نموذجاً تجريبياً من هنا"):
     st.write("يمكنك تحميل هذه الفاتورة التجريبية وتجربة رفعها في الأداة:")
-    with open("invoices/modele-facture-algerie-fr.pdf", "rb") as f:
+    with open("modele-facture-algerie-fr.pdf", "rb") as f:
         st.download_button(
             label="📥 تحميل فاتورة تجريبية (PDF)",
             data=f,
