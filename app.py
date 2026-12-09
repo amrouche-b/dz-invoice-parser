@@ -54,22 +54,29 @@ st.markdown(custom_css, unsafe_allow_html=True)
 if "is_pro" not in st.session_state:
     st.session_state.is_pro = False
 
+
 # ===== 4. Sidebar =====
 with st.sidebar:
     st.title("DZ Invoice Extractor")
     st.markdown("**Solution professionnelle pour cabinets comptables.**")
     st.divider()
     
+    # التحقق من الحالة
     if not st.session_state.is_pro:
-        st.markdown("### Version Gratuite")
+        st.markdown("### Version Gratuite / Démo")
         st.info("Limite : 2 factures par traitement.")
         
         with st.expander("Activer la version PRO"):
             st.write("Débloquez 100 factures et l'export PC Compta.")
             access_code = st.text_input("Code d'accès :", type="password")
             if st.button("Activer", use_container_width=True):
-                if access_code in ["PRO2026", "CLIENT123", "DEMO"]:
-                    st.session_state.is_pro = True
+                if access_code == "DEMO":
+                    st.session_state.is_pro = False # يبقى في النسخة المجانية
+                    st.success("Mode Démo activé (Limité à 2 factures).")
+                    st.rerun()
+                elif access_code in ["PRO2026", "CLIENT123"]:
+                    st.session_state.is_pro = True # يفتح النسخة الكاملة
+                    st.success("Version PRO activée !")
                     st.rerun()
                 else:
                     st.error("Code incorrect.")
